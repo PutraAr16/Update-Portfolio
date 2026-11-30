@@ -5,1101 +5,1594 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Dwi Putra Ardiansyah — Web Developer specializing in modern web applications, responsive design, and interactive user experiences."
+      content="Dwi Putra Ardiansyah — Backend Engineer in Bandung specializing in scalable Node.js & PostgreSQL architectures, real-time Voice/Video communication systems (WebRTC, VoIP, Socket.IO), Docker, and enterprise networking."
     />
     <meta
       name="keywords"
-      content="web developer, full-stack, portfolio, HTML, CSS, JavaScript, React, Node.js, Karawang"
+      content="Dwi Putra Ardiansyah, Backend Engineer, Node.js, Express.js, PostgreSQL, WebRTC, VoIP, Docker, Network Engineering, Full-Stack Developer, Bandung"
     />
     <meta name="author" content="Dwi Putra Ardiansyah" />
-    <title>Dwi Putra Ardiansyah | Web Developer</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/logofix.png">
+    <meta name="theme-color" content="#0b0d10" />
 
-    <!-- Bootstrap 5 CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dwi Putra Ardiansyah — Backend Engineer" />
+    <meta
+      property="og:description"
+      content="Backend Engineer building resilient APIs, real-time communication services, and network-grade infrastructure."
     />
-    <!-- Bootstrap Icons -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-      rel="stylesheet"
-    />
-    <!-- Google Fonts -->
+
+    <title>Dwi Putra Ardiansyah — Backend Engineer</title>
+    <link rel="icon" type="image/png" href="assets/img/logofix.png" />
+
+    <!-- Prevent flash of wrong color theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches
+          ) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+          document.documentElement.classList.add('js-ready');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Lean Curated Typography (Space Grotesk + Plus Jakarta Sans + IBM Plex Mono) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- AOS Animate On Scroll -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
-      rel="stylesheet"
-    />
-    <!-- Custom CSS -->
+
+    <!-- Bespoke Design System CSS (Zero External Frameworks) -->
     <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- Deferred Vanilla JS (Zero Render Blocking) -->
+    <script src="assets/js/script.js" defer></script>
+
+    <!-- Structured Data (SEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dwi Putra Ardiansyah",
+        "jobTitle": "Backend Engineer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "PT Len Industri (Persero)"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Singaperbangsa Karawang (UNSIKA)"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bandung",
+          "addressRegion": "West Java",
+          "addressCountry": "ID"
+        },
+        "email": "mailto:putraardiansyah1610@gmail.com",
+        "sameAs": [
+          "https://github.com/PutraAr16",
+          "https://linkedin.com/in/dwiputraardiansyah/",
+          "https://www.instagram.com/putra.ardiansyah._/",
+          "https://facebook.com/putraardiansyah161001"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <!-- ===================== PRELOADER ===================== -->
-    <div id="preloader">
-      <div class="preloader-inner">
-        <div class="preloader-ring"></div>
-        <span class="preloader-text">&lt;/&gt;</span>
-      </div>
-    </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- ===================== CURSOR ===================== -->
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="custom-cursor-trail" id="customCursorTrail"></div>
-
-    <!-- ===================== NAVBAR ===================== -->
-    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
-      <div class="container">
-        <a class="navbar-brand" href="#hero" id="navbarBrand">
-          <span class="brand-bracket">&lt;</span>Dwi<span class="brand-dot">Putra</span>Ardiansyah<span class="brand-bracket">/&gt;</span>
+    <!-- ===================== HEADER / NAVIGATION ===================== -->
+    <header class="site-header" id="siteHeader">
+      <nav class="container nav-bar" aria-label="Primary navigation">
+        <a class="brand-mark" href="#hero" aria-label="Dwi Putra Ardiansyah — Home">
+          <!-- <span class="brand-monogram" aria-hidden="true">DPA</span> -->
+          <span>Dwi Putra Ardiansyah</span>
+          <span class="brand-role">/ Backend Engineer</span>
         </a>
+
         <button
-          class="navbar-toggler"
+          class="nav-toggle"
           type="button"
-          id="navToggler"
-          aria-label="Toggle navigation"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+          aria-label="Open navigation menu"
         >
-          <span class="toggler-bar"></span>
-          <span class="toggler-bar"></span>
-          <span class="toggler-bar"></span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
         </button>
-        <div class="navbar-collapse" id="navbarContent">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" href="#hero" id="navHome">Home</a>
+
+        <div class="nav-drawer" id="navDrawer">
+          <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="#about">
+                <span class="nav-idx" aria-hidden="true">01</span>About
+              </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about" id="navAbout">About</a>
+            <li>
+              <a class="nav-link" href="#skills">
+                <span class="nav-idx" aria-hidden="true">02</span>Stack
+              </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skills" id="navSkills">Skills</a>
+            <li>
+              <a class="nav-link" href="#projects">
+                <span class="nav-idx" aria-hidden="true">03</span>Work
+              </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects" id="navProjects">Projects</a>
+            <li>
+              <a class="nav-link" href="#experience">
+                <span class="nav-idx" aria-hidden="true">04</span>Experience
+              </a>
             </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#experience" id="navExperience"
-                >Experience</a
-              >
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact" id="navContact">Contact</a>
+            <li>
+              <a class="nav-link" href="#contact">
+                <span class="nav-idx" aria-hidden="true">05</span>Contact
+              </a>
             </li>
           </ul>
-          <a href="#contact" class="btn btn-nav-cta ms-lg-3" id="navHireMe">
-            <i class="bi bi-send-fill me-1"></i> Hire Me
-          </a>
-        </div>
-      </div>
-    </nav>
 
-    <!-- ===================== HERO SECTION ===================== -->
-    <section id="hero" class="hero-section">
-      <!-- Animated Background Particles -->
-      <canvas id="heroParticles"></canvas>
-
-      <div class="container h-100">
-        <div class="row h-100 align-items-center">
-          <div
-            class="col-lg-6 hero-content"
-            data-aos="fade-right"
-            data-aos-duration="1000"
-          >
-            <div class="hero-badge">
-              <span class="badge-dot"></span>
-              Available for fulltime work
-            </div>
-            <div class="hero-badge">
-              <span class="badge-dot"></span>
-              Available for freelance work
-            </div>
-            <h1 class="hero-title">
-              Hi, I'm <span class="gradient-text">Dwi Putra Ardiansyah</span>
-            </h1>
-            <div class="hero-typewriter">
-              <span class="typewriter-prefix">I build </span>
-              <span class="typewriter-text" id="typewriterText"></span>
-              <span class="typewriter-cursor">|</span>
-            </div>
-            <p class="hero-description">
-              Web Developer with < 1 years of experience crafting beautiful,
-              performant, and user-centric digital experiences that drive
-              business growth.
-            </p>
-            <div class="hero-actions">
-              <a
-                href="#projects"
-                class="btn btn-primary-custom"
-                id="heroViewWork"
+          <div class="nav-controls">
+            <button
+              class="theme-toggle"
+              type="button"
+              id="themeToggle"
+              aria-label="Switch color theme"
+              title="Toggle Carbon Dark / Paper Light theme"
+            >
+              <svg
+                class="icon-moon"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <i class="bi bi-folder2-open me-2"></i>View My Work
-              </a>
-              <a
-                href="/assets/CV - Dwi Putra Ardiansyah.pdf"
-                class="btn btn-outline-custom"
-                id="heroDownloadCV"
-                download
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <svg
+                class="icon-sun"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <i class="bi bi-download me-2"></i>Download CV
-              </a>
-            </div>
-            <div class="hero-socials">
-              <a
-                href="https://github.com/PutraAr16"
-                target="_blank"
-                class="social-link"
-                id="socialGithub"
-                aria-label="GitHub"
-                ><i class="bi bi-github"></i
-              ></a>
-              <a
-                href="https://linkedin.com/in/dwiputraardiansyah/"
-                target="_blank"
-                class="social-link"
-                id="socialLinkedin"
-                aria-label="LinkedIn"
-                ><i class="bi bi-linkedin"></i
-              ></a>
-              <a
-                href="https://www.instagram.com/putraardiansyah._/"
-                target="_blank"
-                class="social-link"
-                id="socialInstagram"
-                aria-label="Instagram"
-                ><i class="bi bi-instagram"></i
-              ></a>
-              <a
-                href="https://facebook.com/putraardiansyah161001"
-                target="_blank"
-                class="social-link"
-                id="socialFacebook"
-                aria-label="Facebook"
-                ><i class="bi bi-facebook"></i
-              ></a>
-            </div>
-          </div>
-          <div
-            class="col-lg-6 hero-image-col"
-            data-aos="fade-left"
-            data-aos-duration="1000"
-            data-aos-delay="200"
-          >
-            <div class="hero-image-wrapper">
-              <div class="hero-image-glow"></div>
-              <img
-                src="assets/img/gambar.png"
-                alt="Dwi Putra Ardiansyah - Web Developer"
-                class="hero-image"
-                id="heroImage"
-              />
-              <!-- Floating code snippets -->
-              <div class="floating-card card-1">
-                <i class="bi bi-braces"></i>
-                <span>React.js</span>
-              </div>
-              <div class="floating-card card-2">
-                <i class="bi bi-filetype-js"></i>
-                <span>JavaScript</span>
-              </div>
-              <div class="floating-card card-3">
-                <i class="bi bi-database"></i>
-                <span>MySQL</span>
-              </div>
-            </div>
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+            </button>
+            <a class="nav-cta" href="#contact">
+              <span>Hire Me</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
           </div>
         </div>
-      </div>
+      </nav>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator">
-        <div class="mouse">
-          <div class="mouse-wheel"></div>
-        </div>
-        <span>Scroll Down</span>
-      </div>
-    </section>
-
-    <!-- ===================== ABOUT SECTION ===================== -->
-    <section id="about" class="section about-section">
-      <div class="container">
-        <div class="section-header text-center" data-aos="fade-up">
-          <span class="section-tag"
-            ><i class="bi bi-person-fill me-1"></i> About Me</span
-          >
-          <h2 class="section-title">Get to Know Me</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="row align-items-center g-5">
-          <div class="col-lg-5" data-aos="fade-right" data-aos-duration="800">
-            <div class="about-image-wrapper">
-              <div class="about-image-frame">
-                <img
-                  src="assets/img/inisaya.png"
-                  alt="About Dwi Putra Ardiansyah"
-                  class="about-image"
-                />
+    <main id="main-content">
+      <!-- ===================== HERO SECTION ===================== -->
+      <section id="hero" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Left Column: Editorial Identity -->
+            <div>
+              <div class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>OPEN TO FULL-TIME &amp; FREELANCE · BANDUNG, ID (UTC+7)</span>
               </div>
-              <div class="about-experience-badge">
-                <span class="exp-number">< 1</span>
-                <span class="exp-text">Years of<br />Experience</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-7" data-aos="fade-left" data-aos-duration="800">
-            <div class="about-content">
-              <h3 class="about-subtitle">
-                Passionate Web Developer Based in Karawang
-              </h3>
-              <p class="about-text">
-                I'm a creative developer who enjoys turning ideas into elegant
-                and functional web applications. With a strong foundation in
-                front-end and back-end technologies, I bring a holistic approach
-                to every project I work on.
+
+              <h1 class="hero-title">Dwi Putra Ardiansyah</h1>
+
+              <p class="hero-lead">
+                Backend Engineer architecting <strong>scalable REST APIs</strong>,
+                normalized <strong>PostgreSQL</strong> databases, and real-time
+                <strong>Voice &amp; Video communication</strong> services —
+                backed by enterprise networking fundamentals and containerized
+                Docker deployments.
               </p>
-              <p class="about-text">
-                My journey in web development began in college. I believe in
-                writing clean, maintainable code and creating beautiful,
-                intuitive interfaces.
-              </p>
-              <div class="about-info-grid">
-                <div class="info-item">
-                  <i class="bi bi-geo-alt-fill"></i>
-                  <div>
-                    <span class="info-label">Location</span>
-                    <span class="info-value">Karawang, West Java</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <i class="bi bi-envelope-fill"></i>
-                  <div>
-                    <span class="info-label">Email</span>
-                    <span class="info-value"
-                      >putraardiansyah1610@gmail.com</span
-                    >
-                  </div>
-                </div>
-                <div class="info-item">
-                  <i class="bi bi-mortarboard-fill"></i>
-                  <div>
-                    <span class="info-label">Degree</span>
-                    <span class="info-value">B.S. Computer Science</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <i class="bi bi-translate"></i>
-                  <div>
-                    <span class="info-label">Languages</span>
-                    <span class="info-value">Indonesian (Bahasa), English</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ===================== SKILLS SECTION ===================== -->
-    <section id="skills" class="section skills-section">
-      <div class="container">
-        <div class="section-header text-center" data-aos="fade-up">
-          <span class="section-tag"
-            ><i class="bi bi-gear-fill me-1"></i> My Skills</span
-          >
-          <h2 class="section-title">Technologies & Tools</h2>
-          <div class="section-divider"></div>
-        </div>
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                  <span>Inspect Selected Work</span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+                <a
+                  href="assets/CV - Dwi Putra Ardiansyah.pdf"
+                  class="btn btn-secondary"
+                  download
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download CV (PDF)</span>
+                </a>
+              </div>
 
-        <!-- Skill Categories -->
-        <div
-          class="skills-filter text-center mb-5"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <button class="filter-btn active" data-filter="all" id="filterAll">
-            All
-          </button>
-          <button class="filter-btn" data-filter="frontend" id="filterFrontend">
-            Frontend
-          </button>
-          <button class="filter-btn" data-filter="backend" id="filterBackend">
-            Backend
-          </button>
-          <button class="filter-btn" data-filter="tools" id="filterTools">
-            Tools
-          </button>
-        </div>
-
-        <div class="row g-4 skills-grid" id="skillsGrid">
-          <!-- Frontend Skills -->
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="0"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #e34f26">
-                <i class="bi bi-filetype-html"></i>
-              </div>
-              <h5 class="skill-name">HTML5</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="95"></div>
-              </div>
-              <span class="skill-percent">95%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="50"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #1572b6">
-                <i class="bi bi-filetype-css"></i>
-              </div>
-              <h5 class="skill-name">CSS3</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="92"></div>
-              </div>
-              <span class="skill-percent">92%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="100"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #f7df1e">
-                <i class="bi bi-filetype-js"></i>
-              </div>
-              <h5 class="skill-name">JavaScript</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="90"></div>
-              </div>
-              <span class="skill-percent">90%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="150"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #61dafb">
-                <i class="bi bi-braces"></i>
-              </div>
-              <h5 class="skill-name">React</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="88"></div>
-              </div>
-              <span class="skill-percent">88%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="200"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #7952b3">
-                <i class="bi bi-bootstrap-fill"></i>
-              </div>
-              <h5 class="skill-name">Bootstrap</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="93"></div>
-              </div>
-              <span class="skill-percent">93%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="frontend"
-            data-aos="zoom-in"
-            data-aos-delay="250"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #3178c6">
-                <i class="bi bi-filetype-tsx"></i>
-              </div>
-              <h5 class="skill-name">TypeScript</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="82"></div>
-              </div>
-              <span class="skill-percent">82%</span> -->
-            </div>
-          </div>
-
-          <!-- Backend Skills -->
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="backend"
-            data-aos="zoom-in"
-            data-aos-delay="0"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #339933">
-                <i class="bi bi-hdd-stack-fill"></i>
-              </div>
-              <h5 class="skill-name">Node.js</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="87"></div>
-              </div>
-              <span class="skill-percent">87%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="backend"
-            data-aos="zoom-in"
-            data-aos-delay="50"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #777bb4">
-                <i class="bi bi-filetype-php"></i>
-              </div>
-              <h5 class="skill-name">PHP</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="78"></div>
-              </div>
-              <span class="skill-percent">78%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="backend"
-            data-aos="zoom-in"
-            data-aos-delay="100"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #47a248">
-                <i class="bi bi-database-fill"></i>
-              </div>
-              <h5 class="skill-name">MongoDB</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="83"></div>
-              </div>
-              <span class="skill-percent">83%</span> -->
-            </div>
-          </div>
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="backend"
-            data-aos="zoom-in"
-            data-aos-delay="150"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #4479a1">
-                <i class="bi bi-database"></i>
-              </div>
-              <h5 class="skill-name">MySQL</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="80"></div>
-              </div>
-              <span class="skill-percent">80%</span> -->
-            </div>
-          </div>
-
-          <!-- Tools -->
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="tools"
-            data-aos="zoom-in"
-            data-aos-delay="0"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #f05032">
-                <i class="bi bi-git"></i>
-              </div>
-              <h5 class="skill-name">Git</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="90"></div>
-              </div>
-              <span class="skill-percent">90%</span> -->
-            </div>
-          </div>
-          <!-- <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="tools"
-            data-aos="zoom-in"
-            data-aos-delay="50"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #2496ed">
-                <i class="bi bi-box-seam-fill"></i>
-              </div>
-              <h5 class="skill-name">Docker</h5>
-              <div class="skill-bar">
-                <div class="skill-fill" data-width="75"></div>
-              </div>
-              <span class="skill-percent">75%</span>
-            </div>
-          </div> -->
-          <div
-            class="col-6 col-md-4 col-lg-3 skill-card-col"
-            data-category="tools"
-            data-aos="zoom-in"
-            data-aos-delay="100"
-          >
-            <div class="skill-card">
-              <div class="skill-icon" style="--skill-color: #f24e1e">
-                <i class="bi bi-palette-fill"></i>
-              </div>
-              <h5 class="skill-name">Figma</h5>
-              <!-- <div class="skill-bar">
-                <div class="skill-fill" data-width="85"></div>
-              </div>
-              <span class="skill-percent">85%</span> -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PROJECTS SECTION ===================== -->
-    <section id="projects" class="section projects-section">
-      <div class="container">
-        <div class="section-header text-center" data-aos="fade-up">
-          <span class="section-tag"
-            ><i class="bi bi-code-slash me-1"></i> My Projects</span
-          >
-          <h2 class="section-title">Featured Work</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <!-- Project Filter -->
-        <div
-          class="project-filter text-center mb-5"
-          data-aos="fade-up"
-          data-aos-delay="100"
-        >
-          <button
-            class="filter-btn active"
-            data-filter="all"
-            id="projFilterAll"
-          >
-            All
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="web-app"
-            id="projFilterWebApp"
-          >
-            Web Apps
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="frontend"
-            id="projFilterFrontend"
-          >
-            Frontend
-          </button>
-          <button
-            class="filter-btn"
-            data-filter="fullstack"
-            id="projFilterFullstack"
-          >
-            Full-Stack
-          </button>
-        </div>
-
-        <div class="row g-4 projects-grid" id="projectsGrid">
-          <!-- Project 1 -->
-          <div
-            class="col-md-6 col-lg-4 project-item"
-            data-category="fullstack"
-            data-aos="fade-up"
-            data-aos-delay="0"
-          >
-            <div class="project-card">
-              <div class="project-image">
-                <img src="assets/img/laundry.png" alt="System Laundry" />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://solusilaundry.vercel.app/"
-                      class="project-link"
-                      title="Live Demo"
-                      ><i class="bi bi-box-arrow-up-right"></i
-                    ></a>
-                    <a
-                      href="https://github.com/PutraAr16/Solusi-Laundry"
-                      class="project-link"
-                      title="Source Code"
-                      ><i class="bi bi-github"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-category">Full-Stack</div>
-                <h4 class="project-title">Solusi Laundry</h4>
-                <p class="project-desc">
-                  Modern laundry service application with attractive visuals,
-                  location-based ordering, and timely finish estimates.
-                </p>
-                <div class="project-tech">
-                  <span>React.js</span><span>Node.js</span><span>PosgreSQL</span
-                  ><span>Express.js</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div
-            class="col-md-6 col-lg-4 project-item"
-            data-category="web-app"
-            data-aos="fade-up"
-            data-aos-delay="100"
-          >
-            <div class="project-card">
-              <div class="project-image">
-                <img src="assets/img/sporton.png" alt="E-Commerce" />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://sporton-fe-vercel-deploy-onca.vercel.app/"
-                      class="project-link"
-                      title="Live Demo"
-                      ><i class="bi bi-box-arrow-up-right"></i
-                    ></a>
-                    <a
-                      href="https://github.com/PutraAr16/sporton-fe-vercel-deploy"
-                      class="project-link"
-                      title="Source Code"
-                      ><i class="bi bi-github"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-category">Web App</div>
-                <h4 class="project-title">SportOn</h4>
-                <p class="project-desc">
-                  Comprehensive online sports equipment store with intuitive
-                  interface, interest-based product recommendations, and
-                  guaranteed original products.
-                </p>
-                <div class="project-tech">
-                  <span>React.js</span><span>MongoDB</span><span>Next.js</span
-                  ><span>Express.js</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div
-            class="col-md-6 col-lg-4 project-item"
-            data-category="frontend"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <div class="project-card">
-              <div class="project-image">
-                <img src="assets/img/NewPOS.png" alt="WeatherPulse App" />
-                <div class="project-overlay">
-                  <div class="project-links">
-                    <a
-                      href="https://newposnew.vercel.app/"
-                      class="project-link"
-                      title="Live Demo"
-                      ><i class="bi bi-box-arrow-up-right"></i
-                    ></a>
-                    <a
-                      href="https://github.com/PutraAr16/NewPOS"
-                      class="project-link"
-                      title="Source Code"
-                      ><i class="bi bi-github"></i
-                    ></a>
-                  </div>
-                </div>
-              </div>
-              <div class="project-info">
-                <div class="project-category">Frontend</div>
-                <h4 class="project-title">Point Of Sale</h4>
-                <p class="project-desc">
-                  Integrated sales management system with user-friendly
-                  interface, real-time inventory tracking, and business
-                  performance analysis reports.
-                </p>
-                <div class="project-tech">
-                  <span>JavaScript</span><span>CSS3</span><span>API</span
-                  ><span>HTML5</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== EXPERIENCE SECTION ===================== -->
-    <section id="experience" class="section experience-section">
-      <div class="container">
-        <div class="section-header text-center" data-aos="fade-up">
-          <span class="section-tag"
-            ><i class="bi bi-briefcase-fill me-1"></i> Experience</span
-          >
-          <h2 class="section-title">Work & Education</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="row g-5">
-          <!-- Work Experience -->
-          <div class="col-lg-6" data-aos="fade-right">
-            <h3 class="timeline-heading">
-              <i class="bi bi-laptop me-2"></i>Experience
-            </h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">August 2023 - December 2023</span>
-                  <h4 class="timeline-title">Web Development Internship</h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-building me-1"></i>PT Kinema Systrans
-                    Multimedia (Infinite Learning)
-                  </p>
-                  <p class="timeline-desc">
-                    A versatile Web Developer skilled in full-stack development
-                    and research-driven UI/UX design. Complemented by
-                    foundational knowledge in Cyber Security, Cloud Computing,
-                    and Digital Marketing, I bring strong communication,
-                    collaboration, and adaptability to dynamic project
-                    environments.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Education -->
-          <div class="col-lg-6" data-aos="fade-left">
-            <h3 class="timeline-heading">
-              <i class="bi bi-mortarboard me-2"></i>Education
-            </h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">2020 — 2024</span>
-                  <h4 class="timeline-title">B.S. Computer Science</h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-mortarboard me-1"></i>University of
-                    Singaperbangsa Karawang
-                  </p>
-                  <p class="timeline-desc">
-                    A specialized computer science degree emphasizing modern frontend frameworks, immersive animated visual elements, and responsive UI/UX. Experienced in crafting seamless user journeys.
-                  </p>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">2026</span>
-                  <h4 class="timeline-title">Web Programming</h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-patch-check me-1"></i>Futuremakers Youth
-                    Employability Programme
-                  </p>
-                  <p class="timeline-desc">
-                    A Web Developer experienced in the complete Software
-                    Development Life Cycle (SDLC) and version control using
-                    Git/GitHub. Proficient in building structured web interfaces
-                    with semantic HTML and developing interactive, dynamic user
-                    experiences using JavaScript, DOM manipulation, and the
-                    Fetch API. Capable of delivering fully functional full-stack
-                    applications through robust relational database management
-                    using MySQL.
-                  </p>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">2025</span>
-                  <h4 class="timeline-title">
-                    Frontend Web Dev Using React JS & Next JS
-                  </h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-patch-check me-1"></i>CodingIn
-                  </p>
-                  <p class="timeline-desc">
-                    A modern Web Developer specializing in the React and Next.js
-                    ecosystem. I build scalable, production-ready full-stack
-                    applications emphasizing type-safe, clean, and maintainable
-                    architecture. Proficient in modern tooling—including Bun,
-                    Tailwind CSS, Zustand, and the TanStack ecosystem—combined
-                    with robust backend integrations like JWT authentication,
-                    SWR, and middleware. Supported by a disciplined professional
-                    workflow utilizing Git/GitHub, Husky for code quality, and
-                    comprehensive Markdown documentation.
-                  </p>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">2023</span>
-                  <h4 class="timeline-title">Junior Web Developer</h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-patch-check me-1"></i>Badan Nasional
-                    Sertifikasi Profesi
-                  </p>
-                  <p class="timeline-desc">
-                    Trained under BPPTIK Kominfo standards, I possess a strong
-                    foundation in structured programming, clean code practices,
-                    and iterative UI design. I am experienced in developing
-                    text, graphic, and multimedia applications by optimizing
-                    pre-existing libraries. My technical skills are complemented
-                    by a solid understanding of intellectual property rights,
-                    industry best practices, and national ICT development
-                    strategies.
-                  </p>
-                </div>
-              </div>
-              <!-- <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-card">
-                  <span class="timeline-date">2023</span>
-                  <h4 class="timeline-title">Programming With JavaScript</h4>
-                  <p class="timeline-company">
-                    <i class="bi bi-patch-check me-1"></i>Meta (Coursera)
-                  </p>
-                  <p class="timeline-desc">
-                    Intensive certification testing practices.
-                  </p>
-                </div>
-              </div> -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CONTACT SECTION ===================== -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="section-header text-center" data-aos="fade-up">
-          <span class="section-tag"
-            ><i class="bi bi-envelope-fill me-1"></i> Contact</span
-          >
-          <h2 class="section-title">Let's Work Together</h2>
-          <div class="section-divider"></div>
-          <p class="section-subtitle">
-            Have a project in mind? Let's discuss how we can bring your vision
-            to life.
-          </p>
-        </div>
-
-        <div class="row g-5">
-          <div class="col-lg-5" data-aos="fade-right">
-            <div class="contact-info-wrapper">
-              <button
-                class="contact-card"
-                onclick="
-                  window.location.href = 'mailto:putraardiansyah1610@gmail.com'
-                "
-              >
-                <div class="contact-card-icon">
-                  <i class="bi bi-envelope-fill"></i>
-                </div>
-                <p>Email</p>
-              </button>
-              <button
-                class="contact-card"
-                onclick="window.location.href = 'https://wa.me/6282261541048'"
-              >
-                <div class="contact-card-icon">
-                  <i class="bi bi-whatsapp"></i>
-                </div>
-                <p>WhatsApp</p>
-              </button>
-              <div class="contact-card">
-                <div class="contact-card-icon">
-                  <i class="bi bi-geo-alt-fill"></i>
+              <dl class="hero-meta-strip">
+                <div>
+                  <dt class="meta-cell-label">Current Role</dt>
+                  <dd class="meta-cell-value">
+                    Backend Engineer <br> PT Len Industri (Persero)
+                  </dd>
                 </div>
                 <div>
-                  <p>Karawang, West Java</p>
+                  <dt class="meta-cell-label">Core Runtime</dt>
+                  <dd class="meta-cell-value">
+                    Node.js · PostgreSQL · Docker
+                  </dd>
                 </div>
-              </div>
-              <div class="contact-socials">
+                <div>
+                  <dt class="meta-cell-label">Education</dt>
+                  <dd class="meta-cell-value">
+                    B.S. Informatics <br> GPA 3.68
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="social-row" aria-label="Social links">
                 <a
                   href="https://github.com/PutraAr16"
-                  class="contact-social-link"
-                  aria-label="GitHub"
-                  ><i class="bi bi-github"></i
-                ></a>
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                    />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
                 <a
-                  href="https://linkedin.com/in/dwiputraardiansyah"
-                  class="contact-social-link"
-                  aria-label="LinkedIn"
-                  ><i class="bi bi-linkedin"></i
-                ></a>
+                  href="https://linkedin.com/in/dwiputraardiansyah/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/putra.ardiansyah._/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
                 <a
                   href="https://facebook.com/putraardiansyah161001"
-                  class="contact-social-link"
-                  aria-label="Facebook"
-                  ><i class="bi bi-facebook"></i
-                ></a>
-                <a
-                  href="https://instagram.com/putraardiansyah._"
-                  class="contact-social-link"
-                  aria-label="Instagram"
-                  ><i class="bi bi-instagram"></i
-                ></a>
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"
+                    />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
               </div>
             </div>
+
+            <!-- Right Column: Interactive Backend System Inspector -->
+            <aside class="spec-console" aria-label="Backend Engineer System Inspector">
+              <div class="console-header">
+                <div class="console-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="console-title">service://dwi-putra-profile</span>
+                <span class="console-status">200 OK</span>
+              </div>
+
+              <div class="console-tabs" role="tablist" aria-label="Profile views">
+                <button
+                  class="console-tab"
+                  type="button"
+                  role="tab"
+                  id="tabTopology"
+                  aria-selected="true"
+                  aria-controls="panelTopology"
+                >
+                  ARCHITECTURE
+                </button>
+                <button
+                  class="console-tab"
+                  type="button"
+                  role="tab"
+                  id="tabProfile"
+                  aria-selected="false"
+                  aria-controls="panelProfile"
+                >
+                  GET /v1/stack
+                </button>
+                <button
+                  class="console-tab"
+                  type="button"
+                  role="tab"
+                  id="tabSpec"
+                  aria-selected="false"
+                  aria-controls="panelSpec"
+                >
+                  SPEC SHEET
+                </button>
+              </div>
+
+              <!-- Tab Panel 1: Systems Architecture Diagram (Default) -->
+              <div
+                class="console-panel"
+                role="tabpanel"
+                id="panelTopology"
+                aria-labelledby="tabTopology"
+              >
+                <div class="topology-wrap">
+                  <svg
+                    class="topology-svg"
+                    viewBox="0 0 460 250"
+                    role="img"
+                    aria-label="Backend system architecture connecting clients through firewall and NAT to Node.js APIs, WebRTC media signaling, and PostgreSQL inside Docker"
+                  >
+                    <defs>
+                      <marker
+                        id="arrow"
+                        viewBox="0 0 10 10"
+                        refX="8"
+                        refY="5"
+                        markerWidth="6"
+                        markerHeight="6"
+                        orient="auto-start-reverse"
+                      >
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2743b" />
+                      </marker>
+                    </defs>
+
+                    <!-- Client Layer -->
+                    <rect
+                      x="14"
+                      y="16"
+                      width="190"
+                      height="52"
+                      rx="6"
+                      fill="#151a22"
+                      stroke="#303846"
+                    />
+                    <text x="28" y="38" fill="#93c5fd" font-family="IBM Plex Mono, monospace" font-size="11">
+                      CLIENT LAYER
+                    </text>
+                    <text x="28" y="55" fill="#f3f1eb" font-family="IBM Plex Mono, monospace" font-size="11">
+                      React · Next.js · Web
+                    </text>
+
+                    <!-- Network Perimeter -->
+                    <rect
+                      x="256"
+                      y="16"
+                      width="190"
+                      height="52"
+                      rx="6"
+                      fill="#151a22"
+                      stroke="#303846"
+                    />
+                    <text x="270" y="38" fill="#fbbf24" font-family="IBM Plex Mono, monospace" font-size="11">
+                      NETWORK EDGE
+                    </text>
+                    <text x="270" y="55" fill="#f3f1eb" font-family="IBM Plex Mono, monospace" font-size="11">
+                      VLAN · Firewall · NAT
+                    </text>
+
+                    <!-- Arrow Client -> Edge -->
+                    <line
+                      x1="204"
+                      y1="42"
+                      x2="250"
+                      y2="42"
+                      stroke="#f2743b"
+                      stroke-width="1.5"
+                      marker-end="url(#arrow)"
+                    />
+
+                    <!-- Core API Service -->
+                    <rect
+                      x="14"
+                      y="102"
+                      width="200"
+                      height="58"
+                      rx="6"
+                      fill="#1d1815"
+                      stroke="#f2743b"
+                    />
+                    <text x="28" y="124" fill="#f2743b" font-family="IBM Plex Mono, monospace" font-size="11">
+                      CORE API SERVICE
+                    </text>
+                    <text x="28" y="143" fill="#f3f1eb" font-family="IBM Plex Mono, monospace" font-size="11">
+                      Node.js · Express · REST
+                    </text>
+
+                    <!-- Realtime Comms -->
+                    <rect
+                      x="246"
+                      y="102"
+                      width="200"
+                      height="58"
+                      rx="6"
+                      fill="#121e1a"
+                      stroke="#34d399"
+                    />
+                    <text x="260" y="124" fill="#34d399" font-family="IBM Plex Mono, monospace" font-size="11">
+                      REAL-TIME COMMS
+                    </text>
+                    <text x="260" y="143" fill="#f3f1eb" font-family="IBM Plex Mono, monospace" font-size="11">
+                      WebRTC · Socket.IO · VoIP
+                    </text>
+
+                    <!-- Connectors from Edge down -->
+                    <path
+                      d="M 350 68 L 350 96"
+                      stroke="#f2743b"
+                      stroke-width="1.5"
+                      fill="none"
+                      marker-end="url(#arrow)"
+                    />
+                    <path
+                      d="M 300 68 L 300 84 L 114 84 L 114 96"
+                      stroke="#f2743b"
+                      stroke-width="1.5"
+                      fill="none"
+                      marker-end="url(#arrow)"
+                    />
+
+                    <!-- Data & Container Layer -->
+                    <rect
+                      x="14"
+                      y="190"
+                      width="432"
+                      height="48"
+                      rx="6"
+                      fill="#151a22"
+                      stroke="#303846"
+                    />
+                    <text x="28" y="210" fill="#86efac" font-family="IBM Plex Mono, monospace" font-size="11">
+                      DATA &amp; CONTAINER RUNTIME
+                    </text>
+                    <text x="28" y="227" fill="#f3f1eb" font-family="IBM Plex Mono, monospace" font-size="11">
+                      PostgreSQL · MySQL · Docker · GitLab CI · SSH
+                    </text>
+
+                    <!-- Connectors to Data Layer -->
+                    <line
+                      x1="114"
+                      y1="160"
+                      x2="114"
+                      y2="184"
+                      stroke="#f2743b"
+                      stroke-width="1.5"
+                      marker-end="url(#arrow)"
+                    />
+                    <line
+                      x1="346"
+                      y1="160"
+                      x2="346"
+                      y2="184"
+                      stroke="#34d399"
+                      stroke-width="1.5"
+                      marker-end="url(#arrow)"
+                    />
+                  </svg>
+                </div>
+                <div class="console-footer">
+                  <span>Production systems topology</span>
+                  <span>Dockerized</span>
+                </div>
+              </div>
+
+              <!-- Tab Panel 2: Technical Stack JSON -->
+              <div
+                class="console-panel"
+                role="tabpanel"
+                id="panelProfile"
+                aria-labelledby="tabProfile"
+                hidden
+              >
+                <pre class="code-block"><code><span class="code-p">{</span>
+  <span class="code-k">"runtime"</span><span class="code-p">: [</span><span class="code-s">"Node.js"</span><span class="code-p">,</span> <span class="code-s">"Express.js"</span><span class="code-p">],</span>
+  <span class="code-k">"realtime"</span><span class="code-p">: [</span><span class="code-s">"WebRTC"</span><span class="code-p">,</span> <span class="code-s">"Socket.IO"</span><span class="code-p">,</span> <span class="code-s">"VoIP"</span><span class="code-p">],</span>
+  <span class="code-k">"databases"</span><span class="code-p">: [</span><span class="code-s">"PostgreSQL"</span><span class="code-p">,</span> <span class="code-s">"MySQL"</span><span class="code-p">],</span>
+  <span class="code-k">"networking"</span><span class="code-p">: [</span>
+    <span class="code-s">"TCP/IP &amp; VLSM"</span><span class="code-p">,</span>
+    <span class="code-s">"VLAN &amp; Routing"</span><span class="code-p">,</span>
+    <span class="code-s">"Firewall, NAT &amp; SSH"</span>
+  <span class="code-p">],</span>
+  <span class="code-k">"deployment"</span><span class="code-p">: [</span><span class="code-s">"Docker"</span><span class="code-p">,</span> <span class="code-s">"GitLab"</span><span class="code-p">]</span>
+<span class="code-p">}</span></code></pre>
+                <div class="console-footer">
+                  <span>UTF-8 · application/json</span>
+                  <span>REST · WebRTC · VoIP</span>
+                </div>
+              </div>
+
+              <!-- Tab Panel 3: Spec Sheet -->
+              <div
+                class="console-panel"
+                role="tabpanel"
+                id="panelSpec"
+                aria-labelledby="tabSpec"
+                hidden
+              >
+                <dl class="spec-list">
+                  <div class="spec-row">
+                    <dt class="spec-key">PRODUCTION</dt>
+                    <dd class="spec-val">
+                      Enterprise &amp; military-grade Voice/Video systems
+                    </dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt class="spec-key">PROTOCOLS</dt>
+                    <dd class="spec-val">
+                      REST, WebRTC, Socket.IO, VoIP, TCP/IP, SSH
+                    </dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt class="spec-key">DATABASES</dt>
+                    <dd class="spec-val">
+                      PostgreSQL (normalized schemas), MySQL
+                    </dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt class="spec-key">NETWORKING</dt>
+                    <dd class="spec-val">
+                      VLSM/CIDR, VLAN, Inter-VLAN Routing, NAT/Firewall
+                    </dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt class="spec-key">CREDENTIALS</dt>
+                    <dd class="spec-val">
+                      B.S. Informatics (3.68), BNSP Certified, Mastersystem Net
+                    </dd>
+                  </div>
+                </dl>
+                <div class="console-footer">
+                  <span>Verified against resume &amp; certifications</span>
+                  <a href="#experience" class="copy-cmd-btn">View Timeline</a>
+                </div>
+              </div>
+            </aside>
           </div>
-          <div class="col-lg-7" data-aos="fade-left">
-            <form class="contact-form" id="contactForm">
-              <!-- Form is handled by JavaScript → Google Apps Script -->
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <div class="form-floating-custom">
+        </div>
+      </section>
+
+      <!-- ===================== 01 / ABOUT SECTION ===================== -->
+      <section id="about" class="section section-alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">01 / About</p>
+              <h2 class="section-title">About Me</h2>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <figure class="portrait-card" data-reveal>
+              <div class="portrait-stage">
+                <picture>
+                  <source srcset="assets/img/inisaya.webp" type="image/webp" />
+                  <img
+                    src="assets/img/inisaya.png"
+                    alt="Portrait of Dwi Putra Ardiansyah"
+                    width="720"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    class="portrait-img"
+                  />
+                </picture>
+              </div>
+              <figcaption class="portrait-caption">
+                <div>
+                  <p class="portrait-name">Dwi Putra Ardiansyah</p>
+                  <p class="portrait-loc">Bandung, West Java</p>
+                </div>
+                <span class="portrait-badge">Backend Engineer <br> PT Len Industri (Persero)</span>
+              </figcaption>
+            </figure>
+
+            <div class="about-body" data-reveal>
+              <h3>
+                Backend Engineer building reliable server-side architectures and
+                secure communication services.
+              </h3>
+              <p>
+                I focus on designing resilient APIs, structured relational
+                databases, and dependable server architectures using Node.js,
+                Express.js, and PostgreSQL. At PT Len Industri (Persero), I work
+                on backend services powering enterprise and military-grade Voice
+                and Video Communication Systems using WebRTC, Socket.IO, VoIP,
+                and Docker.
+              </p>
+              <p>
+                My background spans both frontend application delivery and
+                enterprise networking fundamentals — from TCP/IP subnetting and
+                VLAN routing to firewall perimeter rules. That end-to-end
+                perspective helps me debug faster, design cleaner contracts, and
+                keep systems predictable in real-world deployments.
+              </p>
+
+              <ul class="dossier-grid">
+                <li class="dossier-item">
+                  <span class="dossier-label">Location</span>
+                  <span class="dossier-value">Bandung, West Java, Indonesia</span>
+                </li>
+                <li class="dossier-item">
+                  <div class="dossier-item-head">
+                    <span class="dossier-label">Email</span>
+                    <button
+                      class="btn-ghost"
+                      type="button"
+                      data-copy="putraardiansyah1610@gmail.com"
+                      aria-label="Copy email address"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <span class="dossier-value">
+                    <a href="mailto:putraardiansyah1610@gmail.com"
+                      >putraardiansyah1610@gmail.com</a
+                    >
+                  </span>
+                </li>
+                <li class="dossier-item">
+                  <span class="dossier-label">Degree</span>
+                  <span class="dossier-value">
+                    B.S. Informatics · UNSIKA (GPA 3.68)
+                  </span>
+                </li>
+                <li class="dossier-item">
+                  <span class="dossier-label">Languages</span>
+                  <span class="dossier-value">Indonesian (Native), English</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 02 / CAPABILITIES & STACK ===================== -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">02 / Capabilities</p>
+              <h2 class="section-title">Technical Stack &amp; Infrastructure</h2>
+            </div>
+          </div>
+
+          <div class="filter-bar" data-reveal>
+            <div
+              class="filter-group"
+              role="group"
+              aria-label="Filter technologies by category"
+              id="skillsFilter"
+            >
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All Domains
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="backend"
+                aria-pressed="false"
+              >
+                Backend &amp; Data
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="networking"
+                aria-pressed="false"
+              >
+                Networking
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="frontend"
+                aria-pressed="false"
+              >
+                Frontend
+              </button>
+              <button
+                class="filter-btn"
+                type="button"
+                data-filter="tools"
+                aria-pressed="false"
+              >
+                Tools &amp; DevOps
+              </button>
+            </div>
+            <p class="filter-count" id="skillsCount" aria-live="polite">
+              4 domains · 32 capabilities
+            </p>
+          </div>
+
+          <div class="stack-matrix" id="skillsGrid">
+            <!-- Domain 1: Backend & Data -->
+            <article class="stack-domain" data-category="backend" data-reveal>
+              <header class="domain-header">
+                <div class="domain-title-wrap">
+                  <span class="domain-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <ellipse cx="12" cy="5" rx="9" ry="3" />
+                      <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                      <path d="M3 12a9 3 0 0 0 18 0" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="domain-title">Backend, Data &amp; Real-Time</h3>
+                    <p class="domain-sub">APIs, schemas &amp; comms protocols</p>
+                  </div>
+                </div>
+                <span class="domain-tag">CORE</span>
+              </header>
+              <ul class="skill-tags">
+                <li class="skill-chip">Node.js</li>
+                <li class="skill-chip">Express.js</li>
+                <li class="skill-chip">PostgreSQL</li>
+                <li class="skill-chip">RESTful APIs</li>
+                <li class="skill-chip">MySQL</li>
+                <li class="skill-chip">Server-Side Logic</li>
+                <li class="skill-chip">WebRTC</li>
+                <li class="skill-chip">Socket.IO</li>
+                <li class="skill-chip">VoIP</li>
+              </ul>
+            </article>
+
+            <!-- Domain 2: Networking & Security -->
+            <article class="stack-domain" data-category="networking" data-reveal>
+              <header class="domain-header">
+                <div class="domain-title-wrap">
+                  <span class="domain-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="2" y="2" width="20" height="8" rx="2" />
+                      <rect x="2" y="14" width="20" height="8" rx="2" />
+                      <line x1="6" y1="6" x2="6.01" y2="6" />
+                      <line x1="6" y1="18" x2="6.01" y2="18" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="domain-title">Networking &amp; Perimeter Security</h3>
+                    <p class="domain-sub">Routing, segmentation &amp; diagnostics</p>
+                  </div>
+                </div>
+                <span class="domain-tag">INFRA</span>
+              </header>
+              <ul class="skill-tags">
+                <li class="skill-chip">TCP/IP</li>
+                <li class="skill-chip">Firewall &amp; NAT</li>
+                <li class="skill-chip">Subnetting (VLSM)</li>
+                <li class="skill-chip">Routing &amp; Switching</li>
+                <li class="skill-chip">VLAN &amp; Trunking</li>
+                <li class="skill-chip">SSH / Remote Access</li>
+                <li class="skill-chip">Network Diagnostics</li>
+              </ul>
+            </article>
+
+            <!-- Domain 3: Frontend Interface -->
+            <article class="stack-domain" data-category="frontend" data-reveal>
+              <header class="domain-header">
+                <div class="domain-title-wrap">
+                  <span class="domain-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <polyline points="16 18 22 12 16 6" />
+                      <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="domain-title">Frontend Engineering</h3>
+                    <p class="domain-sub">Client UI integration &amp; web standards</p>
+                  </div>
+                </div>
+                <span class="domain-tag">CLIENT</span>
+              </header>
+              <ul class="skill-tags">
+                <li class="skill-chip">JavaScript</li>
+                <li class="skill-chip">React.js</li>
+                <li class="skill-chip">Next.js</li>
+                <li class="skill-chip">HTML5</li>
+                <li class="skill-chip">CSS3</li>
+                <li class="skill-chip">Tailwind CSS</li>
+                <li class="skill-chip">Bootstrap</li>
+                <li class="skill-chip">Responsive Design</li>
+              </ul>
+            </article>
+
+            <!-- Domain 4: DevOps & Tooling -->
+            <article class="stack-domain" data-category="tools" data-reveal>
+              <header class="domain-header">
+                <div class="domain-title-wrap">
+                  <span class="domain-icon" aria-hidden="true">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"
+                      />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="domain-title">Containers, VCS &amp; Simulation</h3>
+                    <p class="domain-sub">Deployment, testing &amp; architecture modeling</p>
+                  </div>
+                </div>
+                <span class="domain-tag">WORKFLOW</span>
+              </header>
+              <ul class="skill-tags">
+                <li class="skill-chip">Docker</li>
+                <li class="skill-chip">GitLab</li>
+                <li class="skill-chip">Git</li>
+                <li class="skill-chip">Postman</li>
+                <li class="skill-chip">VS Code</li>
+                <li class="skill-chip">Packet Tracer</li>
+                <li class="skill-chip">GNS3</li>
+                <li class="skill-chip">UML Modeling</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 03 / SELECTED WORK ===================== -->
+      <section id="projects" class="section section-alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">03 / Selected Work</p>
+              <h2 class="section-title">Shipped Applications</h2>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Project 1 (Featured) -->
+            <article
+              class="project-card is-featured"
+              data-category="fullstack"
+              data-reveal
+            >
+              <div class="project-media">
+                <span class="project-index">01 / FEATURED</span>
+                <picture>
+                  <source srcset="assets/img/laundry.webp" type="image/webp" />
+                  <img
+                    src="assets/img/laundry.png"
+                    alt="Solusi Laundry web application displayed on a laptop screen"
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="project-body">
+                <div>
+                  <div class="project-meta-top">
+                    <span class="project-category">Full-Stack Application</span>
+                  </div>
+                  <h3 class="project-title">Solusi Laundry</h3>
+                  <p class="project-desc">
+                    End-to-end laundry service platform featuring location-based
+                    pickup ordering, structured order tracking, and turnaround
+                    estimation backed by a Node.js + Express REST API and
+                    relational PostgreSQL database.
+                  </p>
+                  <ul class="project-stack" aria-label="Technologies used">
+                    <li>React.js</li>
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>PostgreSQL</li>
+                  </ul>
+                </div>
+                <div class="project-actions">
+                  <a
+                    href="https://solusilaundry.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/PutraAr16/Solusi-Laundry"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link"
+                  >
+                    <span>Source Code</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card" data-category="web-app" data-reveal>
+              <div class="project-media">
+                <span class="project-index">02</span>
+                <picture>
+                  <source srcset="assets/img/sporton.webp" type="image/webp" />
+                  <img
+                    src="assets/img/sporton.png"
+                    alt="SportOn online sports equipment storefront interface"
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="project-body">
+                <div>
+                  <div class="project-meta-top">
+                    <span class="project-category">Web App · E-Commerce</span>
+                  </div>
+                  <h3 class="project-title">SportOn</h3>
+                  <p class="project-desc">
+                    Sports equipment e-commerce storefront with faceted
+                    category, brand, size, and price filtering, personalized
+                    product browsing, and an Express + MongoDB backend.
+                  </p>
+                  <ul class="project-stack" aria-label="Technologies used">
+                    <li>Next.js</li>
+                    <li>React.js</li>
+                    <li>Express.js</li>
+                    <li>MongoDB</li>
+                  </ul>
+                </div>
+                <div class="project-actions">
+                  <a
+                    href="https://sporton-fe-vercel-deploy-onca.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/PutraAr16/sporton-fe-vercel-deploy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link"
+                  >
+                    <span>Source Code</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card" data-category="frontend" data-reveal>
+              <div class="project-media">
+                <span class="project-index">03</span>
+                <picture>
+                  <source srcset="assets/img/NewPOS.webp" type="image/webp" />
+                  <img
+                    src="assets/img/NewPOS.png"
+                    alt="NewPOS Point of Sale cashier and inventory dashboard"
+                    width="800"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="project-body">
+                <div>
+                  <div class="project-meta-top">
+                    <span class="project-category">Frontend · POS Dashboard</span>
+                  </div>
+                  <h3 class="project-title">Point Of Sale (NewPOS)</h3>
+                  <p class="project-desc">
+                    Integrated point-of-sale cashier interface with real-time
+                    cart calculation, stock tracking, category search, and daily
+                    sales performance reporting.
+                  </p>
+                  <ul class="project-stack" aria-label="Technologies used">
+                    <li>JavaScript</li>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>REST API</li>
+                  </ul>
+                </div>
+                <div class="project-actions">
+                  <a
+                    href="https://newposnew.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link primary"
+                  >
+                    <span>Live Demo</span>
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://github.com/PutraAr16/NewPOS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-action-link"
+                  >
+                    <span>Source Code</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 04 / EXPERIENCE & CREDENTIALS ===================== -->
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">04 / Experience &amp; Credentials</p>
+              <h2 class="section-title">Career &amp; Formal Training</h2>
+            </div>
+          </div>
+
+          <div class="exp-grid">
+            <!-- Work Experience -->
+            <div data-reveal>
+              <div class="exp-col-head">
+                <h3 class="exp-col-title">Work Experience</h3>
+                <span class="exp-col-count">02 ROLES</span>
+              </div>
+              <ol class="timeline">
+                <li class="timeline-item is-current">
+                  <div class="timeline-top">
+                    <span class="timeline-date">June 2026 — Present</span>
+                    <span class="timeline-badge">CURRENT</span>
+                  </div>
+                  <h4 class="timeline-role">Backend Engineer</h4>
+                  <p class="timeline-org">PT Len Industri (Persero)</p>
+                  <p class="timeline-desc">
+                    Architecting and maintaining backend services for enterprise
+                    and military-grade Voice and Video Communication Systems.
+                    Developing robust APIs and normalized relational schemas
+                    with Node.js, Express.js, and PostgreSQL, integrating
+                    real-time protocols (WebRTC, Socket.IO, VoIP), and managing
+                    containerized deployments via Docker.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">August 2023 — December 2023</span>
+                  </div>
+                  <h4 class="timeline-role">
+                    Web Development Internship (MSIB)
+                  </h4>
+                  <p class="timeline-org">
+                    PT Kinema Systrans Multimedia (Infinite Learning)
+                  </p>
+                  <p class="timeline-desc">
+                    Delivered full-stack web projects alongside research-driven
+                    UI/UX collaboration in an agile cohort environment. Built
+                    foundational fluency across web engineering, cybersecurity,
+                    cloud computing fundamentals, and cross-functional team
+                    communication.
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Education & Certifications -->
+            <div data-reveal>
+              <div class="exp-col-head">
+                <h3 class="exp-col-title">Education &amp; Certifications</h3>
+                <span class="exp-col-count">05 CREDENTIALS</span>
+              </div>
+              <ol class="timeline">
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">2020 — 2024</span>
+                    <span class="timeline-badge">GPA 3.68 / 4.00</span>
+                  </div>
+                  <h4 class="timeline-role">B.S. Informatics</h4>
+                  <p class="timeline-org">
+                    Universitas Singaperbangsa Karawang (UNSIKA)
+                  </p>
+                  <p class="timeline-desc">
+                    Computer science foundation emphasizing algorithm design,
+                    relational database management, network protocols,
+                    server-side architecture, and agile software engineering.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">2026</span>
+                  </div>
+                  <h4 class="timeline-role">Web Programming</h4>
+                  <p class="timeline-org">
+                    Futuremakers Youth Employability Programme
+                  </p>
+                  <p class="timeline-desc">
+                    Intensive full-stack delivery program covering Agile
+                    workflows, GitLab version control, semantic HTML, modern
+                    JavaScript with Fetch API, and PostgreSQL-backed web
+                    applications.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">2025</span>
+                  </div>
+                  <h4 class="timeline-role">Network Engineer Bootcamp</h4>
+                  <p class="timeline-org">PT Mastersystem Infotama Tbk</p>
+                  <p class="timeline-desc">
+                    Designed and configured enterprise network topologies in
+                    Cisco Packet Tracer and GNS3: IPv4/IPv6 addressing
+                    (VLSM/CIDR), VLAN segmentation, inter-VLAN &amp;
+                    static/dynamic routing, NAT/PAT, firewall rules, and secure
+                    SSH administration.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">2025</span>
+                  </div>
+                  <h4 class="timeline-role">
+                    Frontend Web Dev Using React JS &amp; Next JS
+                  </h4>
+                  <p class="timeline-org">CodingIn</p>
+                  <p class="timeline-desc">
+                    Hands-on training across the modern React and Next.js
+                    ecosystem — Bun, Tailwind CSS, Zustand, TanStack, SWR, JWT
+                    authentication, middleware, GitLab workflows, and Husky
+                    quality hooks.
+                  </p>
+                </li>
+
+                <li class="timeline-item">
+                  <div class="timeline-top">
+                    <span class="timeline-date">2023</span>
+                  </div>
+                  <h4 class="timeline-role">Junior Web Developer (Certified)</h4>
+                  <p class="timeline-org">
+                    Badan Nasional Sertifikasi Profesi (BNSP)
+                  </p>
+                  <p class="timeline-desc">
+                    Nationally certified under BPPTIK Kominfo competency
+                    standards covering structured programming, clean code
+                    practices, library integration, iterative UI engineering,
+                    and ICT industry best practices.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 05 / CONTACT SECTION ===================== -->
+      <section id="contact" class="section section-alt">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker">05 / Contact</p>
+              <h2 class="section-title">Start a Conversation</h2>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div data-reveal>
+              <div class="contact-channels">
+                <a
+                  href="mailto:putraardiansyah1610@gmail.com"
+                  class="channel-card"
+                >
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="channel-label">Direct Email</span>
+                      <span class="channel-value"
+                        >putraardiansyah1610@gmail.com</span
+                      >
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href="https://wa.me/6282261541048"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-card"
+                >
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
+                        />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="channel-label">WhatsApp</span>
+                      <span class="channel-value">+62 822-6154-1048</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <div class="channel-card">
+                  <div class="channel-left">
+                    <span class="channel-icon" aria-hidden="true">
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"
+                        />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </span>
+                    <div>
+                      <span class="channel-label">Base Location</span>
+                      <span class="channel-value"
+                        >Bandung, West Java · WIB (UTC+7)</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-card" data-reveal>
+              <form id="contactForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="contactName">Name</label>
                     <input
                       type="text"
                       id="contactName"
                       name="name"
-                      class="form-control-custom"
-                      placeholder="Your Name"
+                      autocomplete="name"
+                      placeholder="Your full name"
                       required
                     />
-                    <label for="contactName">Your Name</label>
-                    <i class="bi bi-person field-icon"></i>
                   </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-floating-custom">
+                  <div class="field">
+                    <label for="contactEmail">Email</label>
                     <input
                       type="email"
                       id="contactEmail"
                       name="email"
-                      class="form-control-custom"
-                      placeholder="Your Email"
+                      autocomplete="email"
+                      placeholder="you@company.com"
                       required
                     />
-                    <label for="contactEmail">Your Email</label>
-                    <i class="bi bi-envelope field-icon"></i>
                   </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-floating-custom">
+                  <div class="field field-full">
+                    <label for="contactSubject">Subject</label>
                     <input
                       type="text"
                       id="contactSubject"
                       name="_subject"
-                      class="form-control-custom"
-                      placeholder="Subject"
+                      placeholder="Backend role, API consulting, or project inquiry"
                       required
                     />
-                    <label for="contactSubject">Subject</label>
-                    <i class="bi bi-chat-left-text field-icon"></i>
                   </div>
-                </div>
-                <div class="col-12">
-                  <div class="form-floating-custom">
+                  <div class="field field-full">
+                    <label for="contactMessage">Message</label>
                     <textarea
                       id="contactMessage"
                       name="message"
-                      class="form-control-custom"
-                      placeholder="Your Message"
                       rows="5"
+                      placeholder="Share scope, timeline, or how I can help..."
                       required
                     ></textarea>
-                    <label for="contactMessage">Your Message</label>
-                    <i class="bi bi-pencil-square field-icon"></i>
+                  </div>
+                  <div class="field field-full">
+                    <button
+                      type="submit"
+                      class="btn btn-primary form-submit"
+                      id="contactSubmitBtn"
+                    >
+                      <span id="submitBtnLabel">Send Message</span>
+                    </button>
                   </div>
                 </div>
-                <div class="col-12">
-                  <button
-                    type="submit"
-                    class="btn btn-submit"
-                    id="contactSubmitBtn"
-                  >
-                    <span class="btn-text">Send Message</span>
-                    <span class="btn-loading"
-                      ><i class="bi bi-arrow-repeat"></i
-                    ></span>
-                    <i class="bi bi-send-fill ms-2"></i>
-                  </button>
-                </div>
-              </div>
-            </form>
-            <div class="form-success-msg" id="formSuccess">
-              <i class="bi bi-check-circle-fill"></i>
-              <p>Thank you! Your message has been sent successfully.</p>
+              </form>
+              <div
+                class="form-status"
+                id="formStatus"
+                role="status"
+                aria-live="polite"
+              ></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- ===================== FOOTER ===================== -->
     <footer class="site-footer">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-6">
-            <p class="footer-copy">
-              &copy; 2026 Dwi Putra Ardiansyah. All rights reserved.
-            </p>
-          </div>
-          <div class="col-md-6">
-            <div class="footer-socials">
-              <a
-                href="https://github.com/PutraAr16"
-                class="contact-social-link"
-                aria-label="GitHub"
-                ><i class="bi bi-github"></i
-              ></a>
-              <a
-                href="https://linkedin.com/in/dwiputraardiansyah"
-                class="contact-social-link"
-                aria-label="LinkedIn"
-                ><i class="bi bi-linkedin"></i
-              ></a>
-              <a
-                href="https://facebook.com/putraardiansyah161001"
-                class="contact-social-link"
-                aria-label="Facebook"
-                ><i class="bi bi-facebook"></i
-              ></a>
-              <a
-                href="https://instagram.com/putraardiansyah._"
-                class="contact-social-link"
-                aria-label="Instagram"
-                ><i class="bi bi-instagram"></i
-              ></a>
-            </div>
-          </div>
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; 2026 Dwi Putra Ardiansyah
+        </p>
+        <div class="footer-links">
+          <a
+            href="https://github.com/PutraAr16"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            >GitHub</a
+          >
+          <a
+            href="https://linkedin.com/in/dwiputraardiansyah/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            >LinkedIn</a
+          >
+          <a
+            href="https://www.instagram.com/putra.ardiansyah._/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            >Instagram</a
+          >
+          <a
+            href="https://facebook.com/putraardiansyah161001"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            >Facebook</a
+          >
         </div>
       </div>
     </footer>
 
-    <!-- Back to Top -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-      <i class="bi bi-chevron-up"></i>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
     </button>
-
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- AOS -->
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <!-- Custom JS -->
-    <script src="assets/js/script.js"></script>
   </body>
 </html>

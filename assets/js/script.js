@@ -1,478 +1,358 @@
-/* ================================================
-   PORTFOLIO — Main JavaScript
-   ================================================ */
+/* ==========================================================================
+   DWI PUTRA ARDIANSYAH — PORTFOLIO INTERACTIONS
+   Zero idle rAF loops · IntersectionObserver scroll spy · WCAG keyboard nav
+   ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
+  'use strict';
 
-    /* ==========================
-       PRELOADER
-       ========================== */
-    const preloader = document.getElementById('preloader');
-    window.addEventListener('load', () => {
-        setTimeout(() => preloader.classList.add('loaded'), 600);
+  const root = document.documentElement;
+  const header = document.getElementById('siteHeader');
+  const backToTop = document.getElementById('backToTop');
+
+  /* ==========================
+     1. THEME TOGGLE (Carbon Dark / Paper Light)
+     ========================== */
+  const themeToggle = document.getElementById('themeToggle');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      if (metaTheme) metaTheme.setAttribute('content', '#f5f3ee');
+    } else {
+      root.removeAttribute('data-theme');
+      if (metaTheme) metaTheme.setAttribute('content', '#0b0d10');
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next =
+        root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try {
+        localStorage.setItem('portfolio-theme', next);
+      } catch {}
     });
-    // Fallback
-    setTimeout(() => preloader.classList.add('loaded'), 3000);
+  }
 
-    /* ==========================
-       AOS INIT
-       ========================== */
-    AOS.init({
-        duration: 700,
-        easing: 'ease-out-cubic',
-        once: true,
-        offset: 60,
-        disable: 'mobile'
+  /* ==========================
+     2. ACCESSIBLE MOBILE DRAWER
+     ========================== */
+  const navToggle = document.getElementById('navToggle');
+  const navDrawer = document.getElementById('navDrawer');
+  const navBackdrop = document.getElementById('navBackdrop');
+
+  function setDrawerOpen(open) {
+    if (!navToggle || !navDrawer || !navBackdrop) return;
+    navDrawer.classList.toggle('open', open);
+    navBackdrop.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute(
+      'aria-label',
+      open ? 'Close navigation menu' : 'Open navigation menu'
+    );
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  if (navToggle && navDrawer && navBackdrop) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navDrawer.classList.contains('open');
+      setDrawerOpen(!isOpen);
     });
 
-    /* ==========================
-       CUSTOM CURSOR
-       ========================== */
-    const cursor = document.getElementById('customCursor');
-    const cursorTrail = document.getElementById('customCursorTrail');
+    navBackdrop.addEventListener('click', () => setDrawerOpen(false));
 
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        let mouseX = 0, mouseY = 0;
-        let trailX = 0, trailY = 0;
+    navDrawer.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setDrawerOpen(false);
+    });
 
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursor.style.left = mouseX + 'px';
-            cursor.style.top = mouseY + 'px';
-        });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navDrawer.classList.contains('open')) {
+        setDrawerOpen(false);
+        navToggle.focus();
+      }
+    });
+  }
 
-        function animateTrail() {
-            trailX += (mouseX - trailX) * 0.15;
-            trailY += (mouseY - trailY) * 0.15;
-            cursorTrail.style.left = trailX + 'px';
-            cursorTrail.style.top = trailY + 'px';
-            requestAnimationFrame(animateTrail);
+  /* ==========================
+     3. HEADER ELEVATION, BACK TO TOP & DETERMINISTIC SCROLL SPY
+     ========================== */
+  const navLinks = Array.from(document.querySelectorAll('.nav-list .nav-link'));
+  const heroSection = document.getElementById('hero');
+  const observedSections = [
+    heroSection,
+    ...navLinks.map((link) => {
+      const id = link.getAttribute('href')?.slice(1);
+      return id ? document.getElementById(id) : null;
+    }),
+  ].filter(Boolean);
+
+  let scrollTicking = false;
+
+  function updateScrollState() {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 24);
+    if (backToTop) backToTop.classList.toggle('show', y > 480);
+
+    if (observedSections.length) {
+      const atBottom =
+        y + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      const offsetLine = (header ? header.offsetHeight : 72) + 40;
+      let activeId = 'hero';
+
+      if (atBottom) {
+        activeId = observedSections[observedSections.length - 1].id;
+      } else {
+        for (const sec of observedSections) {
+          if (sec.getBoundingClientRect().top <= offsetLine) {
+            activeId = sec.id;
+          }
         }
-        animateTrail();
+      }
 
-        const hoverTargets = document.querySelectorAll('a, button, .btn, input, textarea, .nav-link, .filter-btn, .social-link, .project-card, .skill-card');
-        hoverTargets.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursor.classList.add('hover');
-                cursorTrail.classList.add('hover');
-            });
-            el.addEventListener('mouseleave', () => {
-                cursor.classList.remove('hover');
-                cursorTrail.classList.remove('hover');
-            });
-        });
+      const activeHref = activeId === 'hero' ? '' : `#${activeId}`;
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          'active',
+          Boolean(activeHref) && link.getAttribute('href') === activeHref
+        );
+      });
     }
 
-    /* ==========================
-       NAVBAR SCROLL EFFECT
-       ========================== */
-    const navbar = document.getElementById('mainNavbar');
-    const sections = document.querySelectorAll('.section, .hero-section');
-    const navLinks = document.querySelectorAll('#navbarContent .nav-link');
-    const backToTop = document.getElementById('backToTop');
+    scrollTicking = false;
+  }
 
-    function handleScroll() {
-        const scrollY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollState);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('hashchange', updateScrollState);
+  window.addEventListener('scrollend', updateScrollState, { passive: true });
+  updateScrollState();
 
-        // Navbar background
-        if (scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Back to top visibility
-        if (scrollY > 400) {
-            backToTop.classList.add('show');
-        } else {
-            backToTop.classList.remove('show');
-        }
-
-        // Active nav link
-        let currentSection = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            if (scrollY >= sectionTop) {
-                currentSection = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + currentSection) {
-                link.classList.add('active');
-            }
-        });
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    // Back to top click
+  if (backToTop) {
     backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+      ).matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
     });
+  }
 
-    /* ==========================
-       MOBILE NAV
-       ========================== */
-    const navToggler = document.getElementById('navToggler');
-    const navbarContent = document.getElementById('navbarContent');
-    let overlay;
+  /* ==========================
+     5. ONE-SHOT PROGRESSIVE REVEAL (Replaces AOS Library)
+     ========================== */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-    // Create overlay
-    overlay = document.createElement('div');
-    overlay.className = 'nav-overlay';
-    document.body.appendChild(overlay);
-
-    function toggleNav() {
-        navToggler.classList.toggle('active');
-        navbarContent.classList.toggle('show');
-        overlay.classList.toggle('show');
-        document.body.style.overflow = navbarContent.classList.contains('show') ? 'hidden' : '';
-    }
-
-    navToggler.addEventListener('click', toggleNav);
-    overlay.addEventListener('click', toggleNav);
-
-    // Close nav on link click
-    document.querySelectorAll('#navbarContent .nav-link, .btn-nav-cta').forEach(link => {
-        link.addEventListener('click', () => {
-            if (navbarContent.classList.contains('show')) {
-                toggleNav();
-            }
-        });
+  function revealInViewport() {
+    const vh = window.innerHeight || 900;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.15 && rect.bottom > -100) {
+        el.classList.add('is-visible');
+      }
     });
+  }
 
-    /* ==========================
-       TYPEWRITER EFFECT
-       ========================== */
-    const typewriterEl = document.getElementById('typewriterText');
-    const phrases = [
-        'modern web applications.',
-        'responsive user interfaces.',
-        'scalable backend systems.',
-        'beautiful digital experiences.',
-        'creative solutions.'
-    ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typeSpeed = 80;
-
-    function typeWriter() {
-        const currentPhrase = phrases[phraseIndex];
-
-        if (!isDeleting) {
-            typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
-            charIndex++;
-            typeSpeed = 60 + Math.random() * 40;
-
-            if (charIndex === currentPhrase.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // Pause at end
-            }
-        } else {
-            typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
-            charIndex--;
-            typeSpeed = 30;
-
-            if (charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typeSpeed = 500; // Pause between phrases
-            }
+  if (prefersReduced || !('IntersectionObserver' in window) || location.hash) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
         }
-
-        setTimeout(typeWriter, typeSpeed);
-    }
-
-    typeWriter();
-
-    /* ==========================
-       HERO PARTICLES (Canvas)
-       ========================== */
-    const canvas = document.getElementById('heroParticles');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animationId;
-
-    function resizeCanvas() {
-        canvas.width = canvas.parentElement.offsetWidth;
-        canvas.height = canvas.parentElement.offsetHeight;
-    }
-
-    class Particle {
-        constructor() {
-            this.reset();
-        }
-        reset() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 0.5;
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-            this.opacity = Math.random() * 0.5 + 0.1;
-        }
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-            if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-            if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-        }
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(108, 99, 255, ${this.opacity})`;
-            ctx.fill();
-        }
-    }
-
-    function initParticles() {
-        particles = [];
-        const count = Math.min(80, Math.floor(canvas.width * canvas.height / 12000));
-        for (let i = 0; i < count; i++) {
-            particles.push(new Particle());
-        }
-    }
-
-    function connectParticles() {
-        for (let a = 0; a < particles.length; a++) {
-            for (let b = a + 1; b < particles.length; b++) {
-                const dx = particles[a].x - particles[b].x;
-                const dy = particles[a].y - particles[b].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 120) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = `rgba(108, 99, 255, ${0.08 * (1 - dist / 120)})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.moveTo(particles[a].x, particles[a].y);
-                    ctx.lineTo(particles[b].x, particles[b].y);
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
-    function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            p.update();
-            p.draw();
-        });
-        connectParticles();
-        animationId = requestAnimationFrame(animateParticles);
-    }
-
-    resizeCanvas();
-    initParticles();
-    animateParticles();
-
-    window.addEventListener('resize', () => {
-        resizeCanvas();
-        initParticles();
+      },
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.01 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+    revealInViewport();
+    window.addEventListener('hashchange', () => {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
     });
+  }
 
-    /* ==========================
-       COUNTER ANIMATION
-       ========================== */
-    const statNumbers = document.querySelectorAll('.stat-number');
-    let countersStarted = false;
+  /* ==========================
+     6. HERO CONSOLE TABS (WAI-ARIA Keyboard Navigable)
+     ========================== */
+  const tabList = document.querySelector('.console-tabs');
+  if (tabList) {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
 
-    function animateCounters() {
-        statNumbers.forEach(numEl => {
-            const target = parseInt(numEl.getAttribute('data-target'));
-            const duration = 2000;
-            const increment = target / (duration / 16);
-            let current = 0;
-
-            function updateCounter() {
-                current += increment;
-                if (current < target) {
-                    numEl.textContent = Math.ceil(current);
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    numEl.textContent = target;
-                }
-            }
-            updateCounter();
-        });
+    function activateTab(nextTab) {
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panelId = tab.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = !selected;
+      });
     }
 
-    // Start counters when hero section is visible
-    const heroObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !countersStarted) {
-                countersStarted = true;
-                animateCounters();
-            }
-        });
-    }, { threshold: 0.3 });
-
-    const heroStats = document.querySelector('.hero-stats');
-    if (heroStats) heroObserver.observe(heroStats);
-
-    /* ==========================
-       SKILL BARS ANIMATION
-       ========================== */
-    const skillFills = document.querySelectorAll('.skill-fill');
-    let skillsAnimated = false;
-
-    const skillsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !skillsAnimated) {
-                skillsAnimated = true;
-                skillFills.forEach(fill => {
-                    const width = fill.getAttribute('data-width');
-                    setTimeout(() => {
-                        fill.style.width = width + '%';
-                    }, 200);
-                });
-            }
-        });
-    }, { threshold: 0.2 });
-
-    const skillsGrid = document.getElementById('skillsGrid');
-    if (skillsGrid) skillsObserver.observe(skillsGrid);
-
-    /* ==========================
-       SKILLS FILTER
-       ========================== */
-    const skillFilterBtns = document.querySelectorAll('.skills-filter .filter-btn');
-    const skillCards = document.querySelectorAll('.skill-card-col');
-
-    skillFilterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            skillFilterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filter = btn.getAttribute('data-filter');
-
-            skillCards.forEach(card => {
-                if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                    card.classList.remove('hidden');
-                    card.style.animation = 'fadeIn 0.4s ease forwards';
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        });
+    tabs.forEach((tab, idx) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          activateTab(next);
+          next.focus();
+        }
+      });
     });
+  }
 
-    /* ==========================
-       PROJECTS FILTER
-       ========================== */
-    const projectFilterBtns = document.querySelectorAll('.project-filter .filter-btn');
-    const projectItems = document.querySelectorAll('.project-item');
+  /* ==========================
+     7. ONE-CLICK COPY TO CLIPBOARD
+     ========================== */
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value) return;
+      const labelEl = btn.querySelector('span') || btn;
+      const original = labelEl.textContent;
 
-    projectFilterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            projectFilterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const filter = btn.getAttribute('data-filter');
+      try {
+        await navigator.clipboard.writeText(value);
+        labelEl.textContent = 'Copied';
+        btn.classList.add('copied');
+      } catch {
+        labelEl.textContent = value;
+      }
 
-            projectItems.forEach(item => {
-                if (filter === 'all' || item.getAttribute('data-category') === filter) {
-                    item.classList.remove('hidden');
-                    item.style.animation = 'fadeIn 0.4s ease forwards';
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
-        });
+      setTimeout(() => {
+        labelEl.textContent = original;
+        btn.classList.remove('copied');
+      }, 2000);
     });
+  });
 
-    /* ==========================
-       CONTACT FORM (Google Apps Script)
-       ========================== */
-    const contactForm = document.getElementById('contactForm');
-    const submitBtn = document.getElementById('contactSubmitBtn');
-    const successMsg = document.getElementById('formSuccess');
+  /* ==========================
+     8. CAPABILITIES DOMAIN FILTER
+     ========================== */
+  const skillsFilter = document.getElementById('skillsFilter');
+  const skillsGrid = document.getElementById('skillsGrid');
+  const skillsCount = document.getElementById('skillsCount');
 
-    // ⚠️ REPLACE THIS URL with your Google Apps Script Web App URL
-    // Follow the instructions in google-apps-script.js to get your URL
-    const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxwjEpvg-f5uKOR3SoodE6RwqLu8nYcVufXuzM9K4hWSTErAGj34_W-8AZNAKnQMns/exec';
+  if (skillsFilter && skillsGrid) {
+    const domainCards = Array.from(
+      skillsGrid.querySelectorAll('.stack-domain')
+    );
 
+    skillsFilter.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      const filter = btn.getAttribute('data-filter');
+
+      skillsFilter.querySelectorAll('.filter-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+
+      let visibleDomains = 0;
+      let visibleItems = 0;
+
+      domainCards.forEach((card) => {
+        const match =
+          filter === 'all' || card.getAttribute('data-category') === filter;
+        card.hidden = !match;
+        card.classList.toggle('is-single', match && filter !== 'all');
+        if (match) {
+          visibleDomains++;
+          visibleItems += card.querySelectorAll('.skill-chip').length;
+          card.classList.add('is-visible');
+        }
+      });
+
+      if (skillsCount) {
+        skillsCount.textContent = `${visibleDomains} ${
+          visibleDomains === 1 ? 'domain' : 'domains'
+        } · ${visibleItems} capabilities`;
+      }
+    });
+  }
+
+  /* ==========================
+     9. CONTACT FORM (Google Apps Script — Preserves JSON Contract)
+     ========================== */
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  const submitLabel = document.getElementById('submitBtnLabel');
+  const formStatus = document.getElementById('formStatus');
+
+  const FORM_ENDPOINT =
+    'https://script.google.com/macros/s/AKfycbxwjEpvg-f5uKOR3SoodE6RwqLu8nYcVufXuzM9K4hWSTErAGj34_W-8AZNAKnQMns/exec';
+
+  function showFormStatus(type, message) {
+    if (!formStatus) return;
+    formStatus.className = `form-status show ${type}`;
+    formStatus.textContent = message;
+  }
+
+  if (contactForm && submitBtn) {
     contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      e.preventDefault();
 
-        // Check if endpoint is configured
-        if (FORM_ENDPOINT === 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
-            alert('Contact form not configured yet. Please set up Google Apps Script (see google-apps-script.js for instructions).');
-            return;
-        }
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        showFormStatus(
+          'error',
+          'Please fill in your name, a valid email address, subject, and message.'
+        );
+        return;
+      }
 
-        submitBtn.classList.add('loading');
-        submitBtn.disabled = true;
+      submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending…';
+      if (formStatus) formStatus.className = 'form-status';
 
-        const jsonData = {
-            name: document.getElementById('contactName').value,
-            email: document.getElementById('contactEmail').value,
-            subject: document.getElementById('contactSubject').value,
-            message: document.getElementById('contactMessage').value
-        };
+      const payload = {
+        name: document.getElementById('contactName').value.trim(),
+        email: document.getElementById('contactEmail').value.trim(),
+        subject: document.getElementById('contactSubject').value.trim(),
+        message: document.getElementById('contactMessage').value.trim(),
+      };
 
-        try {
-            const response = await fetch(FORM_ENDPOINT, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(jsonData)
-            });
-
-            // Google Apps Script with no-cors returns opaque response
-            // so we assume success if no error was thrown
-            submitBtn.classList.remove('loading');
-            submitBtn.disabled = false;
-            contactForm.style.display = 'none';
-            successMsg.classList.add('show');
-
-            setTimeout(() => {
-                contactForm.style.display = '';
-                contactForm.reset();
-                successMsg.classList.remove('show');
-            }, 5000);
-
-        } catch (error) {
-            submitBtn.classList.remove('loading');
-            submitBtn.disabled = false;
-            alert('Failed to send message. Please try again or email me directly.');
-            console.error('Form error:', error);
-        }
-    });
-
-    /* ==========================
-       SMOOTH SCROLL for ALL anchors
-       ========================== */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+      try {
+        await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
         });
+
+        contactForm.reset();
+        showFormStatus(
+          'success',
+          'Message sent successfully. Thank you — I will respond shortly.'
+        );
+      } catch (err) {
+        console.error('Contact form submission failed:', err);
+        showFormStatus(
+          'error',
+          'Unable to send right now. Please email putraardiansyah1610@gmail.com directly.'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send Message';
+      }
     });
-
-    /* ==========================
-       TILT EFFECT ON PROJECT CARDS
-       ========================== */
-    if (window.matchMedia('(hover: hover)').matches) {
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = (y - centerY) / 20;
-                const rotateY = (centerX - x) / 20;
-                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = '';
-            });
-        });
-    }
-
-});
+  }
+})();
